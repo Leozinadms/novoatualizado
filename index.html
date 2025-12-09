@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empresa do Leozin — Login</title>
+
+  <style>
+    /* ====== Layout geral ====== */
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0b63d4, #003a86);
+      font-family: "Inter", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #fff;
+    }
+
+    .wrap {
+      display: flex;
+      gap: 24px;
+      padding: 30px;
+    }
+
+    /* ====== Cards ====== */
+    .card {
+      background: #ffffff10;
+      backdrop-filter: blur(10px);
+      padding: 26px;
+      width: 340px;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px #00000030;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* ===== Tipografia ===== */
+    h2 {
+      margin-top: 0;
+      font-size: 1.9rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+
+    /* ===== Inputs ===== */
+    label {
+      font-size: 0.95rem;
+      margin-top: 12px;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 6px;
+      background: #ffffff20;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    /* ===== Botões ===== */
+    .btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: #0b63d4;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .link {
+      color: #c9e4ff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .switch-text {
+      margin-top: 18px;
+      font-size: 0.95rem;
+    }
+
+    /* ====== Animações ====== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======== MOBILE ======== */
+    @media (max-width: 768px) {
+      .wrap {
+        flex-direction: column;
+        width: 100%;
+        max-width: 90%;
+      }
+
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="wrap">
+
+    <!-- ================= CARD LOGIN ================= -->
+    <section class="card" id="card-login">
+      <h2>Entrar na Conta</h2>
+      <p class="subtitle">Acesse sua área exclusiva</p>
+
+      <label>E-mail</label>
+      <input type="text" />
+
+      <label>Senha</label>
+      <input type="password" />
+
+      <button class="btn primary">Entrar</button>
+
+      <p class="switch-text">
+        Ainda não tem conta?
+        <span class="link" id="btn-show-cadastro">Cadastre-se</span>
+      </p>
+    </section>
+
+
+    <!-- ================ CARD CADASTRO ================= -->
+    <section class="card hidden" id="card-cadastro">
+      <h2>Criar Conta</h2>
+      <p class="subtitle">Preencha seus dados corretamente</p>
+
+      <label>Nome Completo</label>
+      <input type="text" />
+
+      <label>E-mail</label>
+      <input type="text" />
+
+      <label>Senha</label>
+      <input type="password" />
+
+      <button class="btn primary">Criar Conta</button>
+
+      <p class="switch-text">
+        Já tem uma conta?
+        <span class="link" id="btn-show-login">Entrar</span>
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    const cardLogin = document.getElementById("card-login");
+    const cardCadastro = document.getElementById("card-cadastro");
+
+    document.getElementById("btn-show-cadastro").onclick = () => {
+      cardLogin.classList.add("hidden");
+      cardCadastro.classList.remove("hidden");
+    };
+
+    document.getElementById("btn-show-login").onclick = () => {
+      cardCadastro.classList.add("hidden");
+      cardLogin.classList.remove("hidden");
+    };
+  </script>
+
+</body>
+</html>

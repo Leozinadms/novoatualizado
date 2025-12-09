@@ -1,0 +1,23 @@
+{
+  "name": "meu-site",
+  "version": "1.0.0",
+  "description": "Um projeto de site simples utilizando HTML, CSS e JavaScript.",
+  "main": "src/js/main.js",
+  "scripts": {
+    "start": "live-server public",
+    "build": "echo 'Build script not defined'",
+    "test": "echo 'Test script not defined'"
+  },
+  "keywords": [
+    "html",
+    "css",
+    "javascript",
+    "site"
+  ],
+  "author": "Seu Nome",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}
